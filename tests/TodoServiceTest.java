@@ -12,6 +12,8 @@ import model.DomainException;
 import model.ErrorCode;
 import model.Priority;
 import model.TaskStatus;
+import repository.memory.InMemoryUserRepository;
+import repository.memory.InMemoryTodoListRepository;
 import service.AccountService;
 import service.ListView;
 import service.OverdueTaskView;
@@ -28,9 +30,9 @@ public final class TodoServiceTest {
     }
 
     public static void main(String[] args) {
-        AccountService accounts = new AccountService(new PasswordHasher());
+        AccountService accounts = new AccountService(new InMemoryUserRepository(), new PasswordHasher());
         MutableClock clock = new MutableClock(TODAY);
-        TodoService todos = new TodoService(accounts, clock);
+        TodoService todos = new TodoService(accounts, new InMemoryTodoListRepository(), clock);
 
         verifyGuestAccess(todos);
         accounts.register("alice", "password1");
@@ -110,8 +112,8 @@ public final class TodoServiceTest {
         check(overdue.get(0).listName().equals("Home")
                 && overdue.get(1).listName().equals("Work"), "US12: list name included");
         check(overdue.stream().noneMatch(view ->
-                view.task().id() == noDate.id() || view.task().id() == completed.id()
-                || view.task().id() == dueToday.id()),
+                        view.task().id() == noDate.id() || view.task().id() == completed.id()
+                                || view.task().id() == dueToday.id()),
                 "US12: exclude no-date, due-today and completed tasks");
         try {
             overdue.clear();
@@ -137,7 +139,7 @@ public final class TodoServiceTest {
         TaskView edited = todos.editTask(early.id(), Optional.of("  Revised  "),
                 Optional.of(Priority.HIGH), false, NO_DEADLINE);
         check(edited.title().equals("Revised") && edited.priority() == Priority.HIGH
-                && edited.deadline().equals(original.deadline()),
+                        && edited.deadline().equals(original.deadline()),
                 "US09: title and priority edit retains old deadline");
         check(original.title().equals("Read"), "Prior view snapshot is unchanged");
         edited = todos.editTask(early.id(), Optional.empty(), Optional.empty(),

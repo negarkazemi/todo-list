@@ -4,9 +4,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -17,33 +15,28 @@ import model.Task;
 import model.TaskDetails;
 import model.TaskStatus;
 import model.TodoList;
+import repository.TodoListRepository;
 
 public final class TodoService {
     private final AccountService accounts;
     private final Clock clock;
-    private final Map<Long, TodoList> lists;
-    private long nextListId;
-    private long nextTaskId;
+    private final TodoListRepository lists;
 
-    public TodoService(AccountService accounts, Clock clock) {
+    public TodoService(AccountService accounts, TodoListRepository lists, Clock clock) {
         this.accounts = Objects.requireNonNull(accounts, "accounts");
         this.clock = Objects.requireNonNull(clock, "clock");
-        this.lists = new LinkedHashMap<>();
-        this.nextListId = 1;
-        this.nextTaskId = 1;
+        this.lists = Objects.requireNonNull(lists, "lists");
     }
 
     public ListView createList(String name) {
         long ownerId = accounts.requireCurrentUserId();
-        TodoList list = new TodoList(nextListId, ownerId, name);
+        TodoList list = new TodoList(RepositoryAccess.read(lists::nextListId), ownerId, name);
         boolean duplicate = findListsByOwner(ownerId).stream()
                 .anyMatch(existing -> existing.getName().equals(list.getName()));
         if (duplicate) {
             throw new DomainException(ErrorCode.DUPLICATE_LIST_NAME);
         }
-        long followingId = Math.incrementExact(nextListId);
-        lists.put(list.getId(), list);
-        nextListId = followingId;
+        RepositoryAccess.write(() -> lists.insert(list));
         return toListView(list);
     }
 
@@ -60,7 +53,7 @@ public final class TodoService {
         if (!list.isEmpty()) {
             throw new DomainException(ErrorCode.LIST_NOT_EMPTY);
         }
-        lists.remove(listId);
+        RepositoryAccess.write(() -> lists.deleteById(listId));
     }
 
     public TaskView addTask(long listId, String title, Priority priority,
@@ -69,9 +62,9 @@ public final class TodoService {
         TodoList list = requireOwnedList(listId, ownerId);
         LocalDate today = LocalDate.now(clock);
         TaskDetails details = new TaskDetails(title, priority, deadline);
-        long followingId = Math.incrementExact(nextTaskId);
-        Task task = list.addTask(nextTaskId, details, today);
-        nextTaskId = followingId;
+        long taskId = RepositoryAccess.read(lists::nextTaskId);
+        Task task = list.addTask(taskId, details, today);
+        RepositoryAccess.write(() -> lists.update(list));
         return toTaskView(task);
     }
 
@@ -119,6 +112,7 @@ public final class TodoService {
                 priority.orElse(oldDetails.getPriority()),
                 replaceDeadline ? deadline : oldDetails.getDeadline());
         list.editTask(taskId, newDetails, today);
+        RepositoryAccess.write(() -> lists.update(list));
         return toTaskView(task);
     }
 
@@ -126,6 +120,7 @@ public final class TodoService {
         long ownerId = accounts.requireCurrentUserId();
         TodoList list = requireOwnedListContainingTask(taskId, ownerId);
         list.changeTaskStatus(taskId, status);
+        RepositoryAccess.write(() -> lists.update(list));
         return toTaskView(list.findTask(taskId).orElseThrow());
     }
 
@@ -136,6 +131,7 @@ public final class TodoService {
             return false;
         }
         list.removeTask(taskId);
+        RepositoryAccess.write(() -> lists.update(list));
         return true;
     }
 
@@ -157,11 +153,9 @@ public final class TodoService {
     }
 
     private TodoList requireOwnedList(long listId, long ownerId) {
-        TodoList list = lists.get(listId);
-        if (list == null || list.getOwnerId() != ownerId) {
-            throw new DomainException(ErrorCode.NOT_FOUND);
-        }
-        return list;
+        return RepositoryAccess.read(() -> lists.findById(listId))
+                .filter(list -> list.getOwnerId() == ownerId)
+                .orElseThrow(() -> new DomainException(ErrorCode.NOT_FOUND));
     }
 
     private TodoList requireOwnedListContainingTask(long taskId, long ownerId) {
@@ -172,9 +166,7 @@ public final class TodoService {
     }
 
     private List<TodoList> findListsByOwner(long ownerId) {
-        return lists.values().stream()
-                .filter(list -> list.getOwnerId() == ownerId)
-                .toList();
+        return RepositoryAccess.read(() -> lists.findByOwnerId(ownerId));
     }
 
     private ListView toListView(TodoList list) {

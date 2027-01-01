@@ -2,6 +2,7 @@ package tests;
 
 import model.DomainException;
 import model.ErrorCode;
+import repository.memory.InMemoryUserRepository;
 import service.AccountService;
 import service.PasswordHasher;
 
@@ -27,7 +28,7 @@ public final class AccountServiceTest {
                 "Invalid Base64 rejected");
         check(!hasher.matches(null, firstHash), "Null password rejected");
 
-        AccountService accounts = new AccountService(hasher);
+        AccountService accounts = new AccountService(new InMemoryUserRepository(), hasher);
         check(!accounts.isLoggedIn(), "Initial guest session");
         expect(ErrorCode.AUTH_REQUIRED, accounts::requireCurrentUserId);
 
