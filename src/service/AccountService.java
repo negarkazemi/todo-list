@@ -1,7 +1,5 @@
 package service;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalLong;
@@ -9,20 +7,19 @@ import java.util.OptionalLong;
 import model.DomainException;
 import model.ErrorCode;
 import model.User;
+import repository.UserRepository;
 
 public final class AccountService {
     private static final int MIN_PASSWORD_LENGTH = 8;
 
-    private final Map<Long, User> users;
+    private final UserRepository users;
     private final PasswordHasher passwordHasher;
     private OptionalLong currentUserId;
-    private long nextUserId;
 
-    public AccountService(PasswordHasher passwordHasher) {
+    public AccountService(UserRepository users, PasswordHasher passwordHasher) {
         this.passwordHasher = Objects.requireNonNull(passwordHasher, "passwordHasher");
-        this.users = new LinkedHashMap<>();
+        this.users = Objects.requireNonNull(users, "users");
         this.currentUserId = OptionalLong.empty();
-        this.nextUserId = 1;
     }
 
     public long register(String username, String password) {
@@ -38,12 +35,10 @@ public final class AccountService {
             throw new DomainException(ErrorCode.INVALID_PASSWORD);
         }
 
-        long id = nextUserId;
-        long followingId = Math.incrementExact(id);
+        long id = RepositoryAccess.read(users::nextId);
         String passwordHash = passwordHasher.hash(password);
         User user = new User(id, normalizedUsername, passwordHash);
-        users.put(id, user);
-        nextUserId = followingId;
+        RepositoryAccess.write(() -> users.insert(user));
         return id;
     }
 
@@ -71,8 +66,6 @@ public final class AccountService {
     }
 
     private Optional<User> findByUsername(String username) {
-        return users.values().stream()
-                .filter(user -> user.getUsername().equals(username))
-                .findFirst();
+        return RepositoryAccess.read(() -> users.findByUsername(username));
     }
 }

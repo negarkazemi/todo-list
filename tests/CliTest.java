@@ -13,6 +13,8 @@ import java.util.Scanner;
 import cli.TodoCli;
 import model.Priority;
 import model.TaskStatus;
+import repository.memory.InMemoryUserRepository;
+import repository.memory.InMemoryTodoListRepository;
 import service.AccountService;
 import service.PasswordHasher;
 import service.TaskView;
@@ -27,9 +29,9 @@ public final class CliTest {
     }
 
     public static void main(String[] args) {
-        AccountService accounts = new AccountService(new PasswordHasher());
+        AccountService accounts = new AccountService(new InMemoryUserRepository(), new PasswordHasher());
         MutableClock clock = new MutableClock(TODAY);
-        TodoService service = new TodoService(accounts, clock);
+        TodoService service = new TodoService(accounts, new InMemoryTodoListRepository(), clock);
 
         String first = run(accounts, service,
                 "4",
@@ -110,7 +112,7 @@ public final class CliTest {
         accounts.login("alice", "password1");
         TaskView task = service.getTask(1);
         check(task.title().equals("Revised") && task.priority() == Priority.MEDIUM
-                && task.status() == TaskStatus.PENDING && task.deadline().orElseThrow().equals(TODAY),
+                        && task.status() == TaskStatus.PENDING && task.deadline().orElseThrow().equals(TODAY),
                 "Final task state matches valid operations only");
         check(service.getTasks(1).size() == 1, "Only confirmed deletion was applied");
         accounts.logout();
@@ -155,7 +157,7 @@ public final class CliTest {
     private static String run(AccountService accounts, TodoService service, String... inputs) {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         try (Scanner scanner = new Scanner(String.join("\n", inputs) + "\n");
-                PrintStream out = new PrintStream(buffer, true, StandardCharsets.UTF_8)) {
+             PrintStream out = new PrintStream(buffer, true, StandardCharsets.UTF_8)) {
             new TodoCli(scanner, out, accounts, service).run();
         }
         return buffer.toString(StandardCharsets.UTF_8);

@@ -15,6 +15,7 @@ import model.ErrorCode;
 import model.Priority;
 import model.TaskStatus;
 import service.AccountService;
+import service.DataAccessException;
 import service.ListView;
 import service.OverdueTaskView;
 import service.TaskView;
@@ -355,6 +356,8 @@ public final class TodoCli {
             action.run();
         } catch (DomainException exception) {
             showError(exception.getCode());
+        } catch (DataAccessException exception) {
+            out.println(exception.getMessage());
         } catch (IllegalArgumentException exception) {
             out.println(exception.getMessage());
         }
