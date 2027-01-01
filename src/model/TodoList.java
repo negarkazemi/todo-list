@@ -46,6 +46,18 @@ public final class TodoList {
         return List.copyOf(tasks);
     }
 
+    /**
+     * Returns an independent copy of this aggregate, including all mutable tasks.
+     * Immutable task details can safely be shared.
+     */
+    public TodoList copy() {
+        TodoList copy = new TodoList(id, ownerId, name);
+        for (Task task : tasks) {
+            copy.tasks.add(task.copy());
+        }
+        return copy;
+    }
+
     public Optional<Task> findTask(long taskId) {
         return tasks.stream()
                 .filter(task -> task.getId() == taskId)

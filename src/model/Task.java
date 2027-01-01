@@ -20,6 +20,17 @@ public final class Task {
         this.status = TaskStatus.PENDING;
     }
 
+    // Copy existing state without treating a historical deadline as a new deadline.
+    private Task(Task source) {
+        this.id = source.id;
+        this.details = source.details;
+        this.status = source.status;
+    }
+
+    Task copy() {
+        return new Task(this);
+    }
+
     public long getId() {
         return id;
     }
