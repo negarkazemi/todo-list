@@ -1,0 +1,31 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Object diagram | Example runtime snapshot";
+u [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>u1 : User</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>username = &quot;negar&quot;<BR ALIGN="LEFT"/>passwordHash = (masked)</TD></TR></TABLE>>];
+ur [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>users : InMemoryUserRepository</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">nextId = 2</TD></TR></TABLE>>];
+lr [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>lists : InMemoryTodoListRepository</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">nextListId = 3<BR ALIGN="LEFT"/>nextTaskId = 3</TD></TR></TABLE>>];
+a [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>accounts : AccountService</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">currentUserId = OptionalLong.of(1)</TD></TR></TABLE>>];
+s [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>todos : TodoService</U></B></TD></TR></TABLE>>];
+l1 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>study : TodoList</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>ownerId = 1<BR ALIGN="LEFT"/>name = &quot;Study&quot;</TD></TR></TABLE>>];
+l2 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>home : TodoList</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 2<BR ALIGN="LEFT"/>ownerId = 1<BR ALIGN="LEFT"/>name = &quot;Home&quot;</TD></TR></TABLE>>];
+t1 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>t1 : Task</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>status = PENDING</TD></TR></TABLE>>];
+t2 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>t2 : Task</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 2<BR ALIGN="LEFT"/>status = COMPLETED</TD></TR></TABLE>>];
+d1 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>d1 : TaskDetails</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">title = &quot;Read UML&quot;<BR ALIGN="LEFT"/>priority = HIGH<BR ALIGN="LEFT"/>deadline = 2027-01-02</TD></TR></TABLE>>];
+d2 [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>d2 : TaskDetails</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">title = &quot;Review SOLID&quot;<BR ALIGN="LEFT"/>priority = MEDIUM<BR ALIGN="LEFT"/>deadline = Optional.empty()</TD></TR></TABLE>>];
+v [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B><U>v1 : ListView</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>name = &quot;Study&quot;<BR ALIGN="LEFT"/>remainingCount = 1</TD></TR></TABLE>>];
+a -> ur [dir=none, label="users"];
+s -> a [dir=none, label="accounts"];
+s -> lr [dir=none, label="lists"];
+ur -> u [dir=none, label="username key"];
+lr -> l1 [dir=none, label="id = 1"];
+lr -> l2 [dir=none, label="id = 2"];
+l1 -> t1 [dir=none, label="tasks[0]"];
+l1 -> t2 [dir=none, label="tasks[1]"];
+t1 -> d1 [dir=none, label="details"];
+t2 -> d2 [dir=none, label="details"];
+v -> l1 [style=dashed, arrowhead=open,label="derived snapshot"];
+u -> l1 [style=dotted,dir=none,label="ownerId = 1"];
+u -> l2 [style=dotted,dir=none,label="ownerId = 1"];
+}

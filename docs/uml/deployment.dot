@@ -1,0 +1,32 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Deployment diagram | Single local JVM";
+
+node [shape=box,style=filled,fillcolor="#e8eff7"];
+person [shape=plaintext,label="User"];
+subgraph cluster_device {label="«device»  User workstation (Windows)";style=rounded;color="#637c93";
+ terminal [label="«executionEnvironment»
+Terminal / IntelliJ console"];
+ subgraph cluster_jvm {label="«executionEnvironment»  JVM (Java 21 tested)";style=rounded;color="#637c93";
+ artifact [shape=note,label="«artifact»
+out/*.class
+Main, cli, model, service, repository"];
+ runtime [label="Running To-Do application
+Single process; single thread"];
+ memory [shape=box,fillcolor="#e8f1ed",label="JVM heap
+InMemoryUserRepository
+InMemoryTodoListRepository
+Account session"];
+ artifact -> runtime [style=dashed,label="loads"];
+ runtime -> memory [label="reads / writes"];
+ }
+ terminal -> runtime [dir=both,label="stdin / stdout (UTF-8)"];
+}
+person -> terminal [dir=both,label="keyboard / display"];
+note [shape=note,fillcolor="#fff7e6",label="No server, database or network requirement.
+Application data is lost on termination."];
+memory -> note [style=dotted,arrowhead=none];
+
+}

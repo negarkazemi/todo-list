@@ -1,0 +1,35 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Activity diagram | CLI session (US01–US12)";
+node [shape=box,style="rounded,filled", fillcolor="#edf3f9"];
+start [shape=circle,label="",width=0.21,fixedsize=true,style=filled,fillcolor="#172b41"];
+end [shape=doublecircle,label="",width=0.25,fixedsize=true,style=filled,fillcolor="#172b41"];
+init [label="Main builds repositories, services and CLI"];
+loop [shape=diamond,label="",width=0.28,height=0.28,fixedsize=true];
+auth [shape=diamond,label="Logged in?"];
+guest [label="Show guest menu; read choice"];
+user [label="Show user menu; read choice"];
+g [shape=diamond,label="Guest choice"];
+u [shape=diamond,label="User choice"];
+register [label="US01 Register"];
+login [label="US02 Log in"];
+reject [label="Invalid option / authentication required"];
+logout [label="US03 Log out"];
+lists [label="US04–06 Create / view / delete list"];
+tasks [label="US07–11 Add / view / edit / change status / delete task"];
+overdue [label="US12 View overdue tasks"];
+invalid [label="Invalid option"];
+result [label="Display result or handled error"];
+close [label="Exit or end of input:
+logout and print Goodbye"];
+start -> init -> loop -> auth;
+auth -> guest [label="[no]"]; auth -> user [label="[yes]"];
+guest -> g; user -> u;
+g -> register [label="[1]"]; g -> login [label="[2]"]; g -> reject [label="[other]"]; g -> close [label="[0]"];
+u -> logout [label="[3]"]; u -> lists [label="[4–6]"]; u -> tasks [label="[7–11]"]; u -> overdue [label="[12]"]; u -> invalid [label="[other]"]; u -> close [label="[0]"];
+{register login reject logout lists tasks overdue invalid} -> result;
+result -> loop [label="[continue]", constraint=false]; guest -> close [style=dashed,label="[EOF]"]; user -> close [style=dashed,label="[EOF]"]; close -> end;
+
+}
