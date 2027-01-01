@@ -1,0 +1,849 @@
+To-Do List
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Please log in first.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Username is required.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Password is required and must be at least 8 characters.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Registration successful. Account ID: 1
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Username already exists.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Incorrect username or password.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Login successful.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no lists.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no overdue tasks.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: List name must be 1 to 40 characters.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: List created. ID: 1
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: A list with this name already exists.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: List created. ID: 2
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: ID: 1 | Name: Work | Remaining tasks: 0
+ID: 2 | Name: Home | Remaining tasks: 0
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: This list has no tasks.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: List deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Deadline (yyyy-MM-dd, blank = no deadline): Task title must be 1 to 80 characters.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Invalid priority.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Deadline (yyyy-MM-dd, blank = no deadline): Deadline must be a valid Gregorian date on or after today.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Deadline (yyyy-MM-dd, blank = no deadline): Deadline must be a valid Gregorian date on or after today.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Deadline (yyyy-MM-dd, blank = no deadline): Task created. ID: 1
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Deadline (yyyy-MM-dd, blank = no deadline): Task created. ID: 2
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: ID: 1 | Title: Read | Priority: High | Deadline: 2027-01-01 | Status: Pending
+ID: 2 | Title: Read | Priority: Low | Deadline: No deadline (بدون مهلت) | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Read | Priority: High | Deadline: 2027-01-01 | Status: Pending
+New title (blank = keep current): New priority (1 Low, 2 Medium, 3 High, blank = keep current): Deadline (1 Keep, 2 Remove, 3 Set new): Deadline (yyyy-MM-dd, blank = no deadline): Deadline must be a valid Gregorian date on or after today.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Read | Priority: High | Deadline: 2027-01-01 | Status: Pending
+New title (blank = keep current): New priority (1 Low, 2 Medium, 3 High, blank = keep current): Deadline (1 Keep, 2 Remove, 3 Set new): Task updated.
+ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+New title (blank = keep current): New priority (1 Low, 2 Medium, 3 High, blank = keep current): Deadline (1 Keep, 2 Remove, 3 Set new): Task updated.
+ID: 1 | Title: Revised | Priority: Medium | Deadline: No deadline (بدون مهلت) | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: No deadline (بدون مهلت) | Status: Pending
+New title (blank = keep current): New priority (1 Low, 2 Medium, 3 High, blank = keep current): Deadline (1 Keep, 2 Remove, 3 Set new): Deadline (yyyy-MM-dd, blank = no deadline): Task updated.
+ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+New status (1 Pending, 2 Completed): Task status changed: Completed
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Completed
+New status (1 Pending, 2 Completed): Requested status is already the current status.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Completed
+New title (blank = keep current): New priority (1 Low, 2 Medium, 3 High, blank = keep current): Deadline (1 Keep, 2 Remove, 3 Set new): Only pending tasks can be edited.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: ID: 1 | Name: Work | Remaining tasks: 1
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: List is not empty and cannot be deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 2 | Title: Read | Priority: Low | Deadline: No deadline (بدون مهلت) | Status: Pending
+Confirm deletion (1 Yes, 0 No): Task deletion cancelled.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 2 | Title: Read | Priority: Low | Deadline: No deadline (بدون مهلت) | Status: Pending
+Confirm deletion (1 Yes, 0 No): Invalid confirmation. Task was not deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 2 | Title: Read | Priority: Low | Deadline: No deadline (بدون مهلت) | Status: Pending
+Confirm deletion (1 Yes, 0 No): Task deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Completed
+New status (1 Pending, 2 Completed): Task status changed: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Logged out.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Please log in first.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Goodbye.
+To-Do List
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Login successful.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: Work
+ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Logged out.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Registration successful. Account ID: 2
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Login successful.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no lists.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no overdue tasks.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: Item not found (مورد یافت نشد)
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List name: List created. ID: 3
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Logged out.
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Login successful.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: ID: 1 | Name: Work | Remaining tasks: 1
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Pending
+New status (1 Pending, 2 Completed): Task status changed: Completed
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: ID: 1 | Name: Work | Remaining tasks: 0
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: List is not empty and cannot be deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Task ID: ID: 1 | Title: Revised | Priority: Medium | Deadline: 2027-01-01 | Status: Completed
+Confirm deletion (1 Yes, 0 No): Task deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: List deleted.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no lists.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: You have no overdue tasks.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: Goodbye.
+To-Do List
+
+Guest Menu
+1) Register
+2) Log in
+0) Exit
+Choice: Username: Password: Login successful.
+
+User Menu
+3) Log out
+4) Create list
+5) View lists
+6) Delete list
+7) Add task
+8) View tasks
+9) Edit task
+10) Change task status
+11) Delete task
+12) View overdue tasks
+0) Exit
+Choice: List ID: Task title: Priority (1 Low, 2 Medium, 3 High): Goodbye.
+CLI tests passed: 52

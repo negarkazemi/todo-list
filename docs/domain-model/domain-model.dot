@@ -1,0 +1,39 @@
+digraph DomainModel {
+  graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.65, ranksep=0.75, splines=polyline, fontname="DejaVu Sans", fontsize=18, label="To-Do List | Domain Model", labelloc=t];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#26384a", fontcolor="#26384a", penwidth=1.2, arrowsize=0.9];
+  User [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#30485d">
+      <TR><TD BGCOLOR="#e5edf5"><FONT POINT-SIZE="10">«entity»</FONT><BR/><B>User</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">- id: long {readOnly}<BR ALIGN="LEFT"/>- username: String {readOnly}<BR ALIGN="LEFT"/>- passwordHash: String {readOnly}</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ User(id: long, username: String, passwordHash: String)<BR ALIGN="LEFT"/>+ getId(): long<BR ALIGN="LEFT"/>+ getUsername(): String<BR ALIGN="LEFT"/>+ getPasswordHash(): String<BR ALIGN="LEFT"/>+ equals(other: Object): boolean<BR ALIGN="LEFT"/>+ hashCode(): int</TD></TR>
+    </TABLE>>];
+  TodoList [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#30485d">
+      <TR><TD BGCOLOR="#e5edf5"><FONT POINT-SIZE="10">«entity»</FONT><BR/><B>TodoList</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">- id: long {readOnly}<BR ALIGN="LEFT"/>- ownerId: long {readOnly}<BR ALIGN="LEFT"/>- name: String {readOnly}<BR ALIGN="LEFT"/>- tasks: List&lt;Task&gt; {readOnly}<BR ALIGN="LEFT"/>- MAX_NAME_LENGTH: int = 40 {static, readOnly}</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ TodoList(id: long, ownerId: long, name: String)<BR ALIGN="LEFT"/>+ getId(): long<BR ALIGN="LEFT"/>+ getOwnerId(): long<BR ALIGN="LEFT"/>+ getName(): String<BR ALIGN="LEFT"/>+ getTasks(): List&lt;Task&gt;<BR ALIGN="LEFT"/>+ findTask(taskId: long): Optional&lt;Task&gt;<BR ALIGN="LEFT"/>+ addTask(taskId: long, details: TaskDetails, today: LocalDate): Task<BR ALIGN="LEFT"/>+ editTask(taskId: long, details: TaskDetails, today: LocalDate): void<BR ALIGN="LEFT"/>+ changeTaskStatus(taskId: long, status: TaskStatus): void<BR ALIGN="LEFT"/>+ removeTask(taskId: long): void<BR ALIGN="LEFT"/>+ remainingCount(): long<BR ALIGN="LEFT"/>+ isEmpty(): boolean<BR ALIGN="LEFT"/>- requireTask(taskId: long): Task<BR ALIGN="LEFT"/>+ equals(other: Object): boolean<BR ALIGN="LEFT"/>+ hashCode(): int</TD></TR>
+    </TABLE>>];
+  Task [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#30485d">
+      <TR><TD BGCOLOR="#e5edf5"><FONT POINT-SIZE="10">«entity»</FONT><BR/><B>Task</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">- id: long {readOnly}<BR ALIGN="LEFT"/>- details: TaskDetails<BR ALIGN="LEFT"/>- status: TaskStatus</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">~ Task(id: long, details: TaskDetails, today: LocalDate)<BR ALIGN="LEFT"/>+ getId(): long<BR ALIGN="LEFT"/>+ getDetails(): TaskDetails<BR ALIGN="LEFT"/>+ getStatus(): TaskStatus<BR ALIGN="LEFT"/>~ edit(details: TaskDetails, today: LocalDate): void<BR ALIGN="LEFT"/>~ changeStatus(status: TaskStatus): void<BR ALIGN="LEFT"/>+ isOverdue(today: LocalDate): boolean<BR ALIGN="LEFT"/>+ equals(other: Object): boolean<BR ALIGN="LEFT"/>+ hashCode(): int</TD></TR>
+    </TABLE>>];
+  Details [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#386451">
+      <TR><TD BGCOLOR="#e3f1e8"><FONT POINT-SIZE="10">«value object»</FONT><BR/><B>TaskDetails</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">- title: String {readOnly}<BR ALIGN="LEFT"/>- priority: Priority {readOnly}<BR ALIGN="LEFT"/>- deadline: Optional&lt;LocalDate&gt; {readOnly}<BR ALIGN="LEFT"/>- MAX_TITLE_LENGTH: int = 80 {static, readOnly}</TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ TaskDetails(title: String, priority: Priority, deadline: Optional&lt;LocalDate&gt;)<BR ALIGN="LEFT"/>+ getTitle(): String<BR ALIGN="LEFT"/>+ getPriority(): Priority<BR ALIGN="LEFT"/>+ getDeadline(): Optional&lt;LocalDate&gt;<BR ALIGN="LEFT"/>+ equals(other: Object): boolean<BR ALIGN="LEFT"/>+ hashCode(): int</TD></TR>
+    </TABLE>>];
+  Priority [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#7b6333"><TR><TD BGCOLOR="#fff1d2"><FONT POINT-SIZE="10">«enumeration»</FONT><BR/><B>Priority</B></TD></TR><HR/><TR><TD ALIGN="LEFT">LOW<BR ALIGN="LEFT"/>MEDIUM<BR ALIGN="LEFT"/>HIGH</TD></TR></TABLE>>];
+  Status [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#7b6333"><TR><TD BGCOLOR="#fff1d2"><FONT POINT-SIZE="10">«enumeration»</FONT><BR/><B>TaskStatus</B></TD></TR><HR/><TR><TD ALIGN="LEFT">PENDING<BR ALIGN="LEFT"/>COMPLETED</TD></TR></TABLE>>];
+  User -> TodoList [dir=none, label="owns", taillabel="1", headlabel="0..*", labeldistance=1.6];
+  TodoList -> Task [dir=back, arrowtail=diamond, label="contains", taillabel="1", headlabel="0..*", labeldistance=1.6];
+  Task -> Details [dir=none, label="has details", taillabel="0..*", headlabel="1", labeldistance=1.6];
+  Task -> Status [style=dashed, arrowhead=vee, label="uses"];
+  Details -> Priority [style=dashed, arrowhead=vee, label="uses"];
+  {rank=same; Details; Status;}
+}

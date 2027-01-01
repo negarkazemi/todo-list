@@ -1,0 +1,37 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Class diagram | CLI and composition root";
+Main [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- Main()<BR ALIGN="LEFT"/>+ main(args: String[]): void {static}<BR ALIGN="LEFT"/>- buildApplication(): TodoCli {static}</TD></TR></TABLE>>];
+TodoCli [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoCli</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- scanner: Scanner {readOnly}<BR ALIGN="LEFT"/>- out: PrintStream {readOnly}<BR ALIGN="LEFT"/>- accounts: AccountService {readOnly}<BR ALIGN="LEFT"/>- todos: TodoService {readOnly}<BR ALIGN="LEFT"/>- running: boolean</TD></TR><HR/><TR><TD ALIGN="LEFT">+ TodoCli(scanner: Scanner, out: PrintStream, accounts: AccountService, todos: TodoService)<BR ALIGN="LEFT"/>+ run(): void<BR ALIGN="LEFT"/>- showGuestMenu(): void<BR ALIGN="LEFT"/>- showUserMenu(): void<BR ALIGN="LEFT"/>- handleGuestChoice(choice: int): void<BR ALIGN="LEFT"/>- handleUserChoice(choice: int): void<BR ALIGN="LEFT"/>- register(): void<BR ALIGN="LEFT"/>- login(): void<BR ALIGN="LEFT"/>- logout(): void<BR ALIGN="LEFT"/>- createList(): void<BR ALIGN="LEFT"/>- showLists(): void<BR ALIGN="LEFT"/>- deleteList(): void<BR ALIGN="LEFT"/>- addTask(): void<BR ALIGN="LEFT"/>- showTasks(): void<BR ALIGN="LEFT"/>- editTask(): void<BR ALIGN="LEFT"/>- changeTaskStatus(): void<BR ALIGN="LEFT"/>- deleteTask(): void<BR ALIGN="LEFT"/>- showOverdueTasks(): void<BR ALIGN="LEFT"/>- readLine(prompt: String): String<BR ALIGN="LEFT"/>- readChoice(prompt: String): int<BR ALIGN="LEFT"/>- readId(prompt: String): long<BR ALIGN="LEFT"/>- readPriority(): Priority<BR ALIGN="LEFT"/>- parsePriority(input: String): Priority<BR ALIGN="LEFT"/>- readStatus(): TaskStatus<BR ALIGN="LEFT"/>- readDeadline(): Optional&lt;LocalDate&gt;<BR ALIGN="LEFT"/>- confirmDeletion(): boolean<BR ALIGN="LEFT"/>- formatDeadline(deadline: Optional&lt;LocalDate&gt;): String<BR ALIGN="LEFT"/>- formatPriority(priority: Priority): String<BR ALIGN="LEFT"/>- formatStatus(status: TaskStatus): String<BR ALIGN="LEFT"/>- printTask(task: TaskView): void<BR ALIGN="LEFT"/>- showError(code: ErrorCode): void<BR ALIGN="LEFT"/>- runAction(action: Runnable): void</TD></TR></TABLE>>];
+AccountService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>AccountService</B></TD></TR></TABLE>>];
+TodoService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoService</B></TD></TR></TABLE>>];
+PasswordHasher [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>PasswordHasher</B></TD></TR></TABLE>>];
+InMemoryUserRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryUserRepository</B></TD></TR></TABLE>>];
+InMemoryTodoListRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryTodoListRepository</B></TD></TR></TABLE>>];
+ListView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» ListView</B></TD></TR></TABLE>>];
+TaskView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» TaskView</B></TD></TR></TABLE>>];
+OverdueTaskView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» OverdueTaskView</B></TD></TR></TABLE>>];
+DomainException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>DomainException</B></TD></TR></TABLE>>];
+DataAccessException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>DataAccessException</B></TD></TR></TABLE>>];
+Priority [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» Priority</B></TD></TR></TABLE>>];
+TaskStatus [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» TaskStatus</B></TD></TR></TABLE>>];
+ErrorCode [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» ErrorCode</B></TD></TR></TABLE>>];
+TodoCli -> AccountService [arrowhead=vee, label="accounts"];
+TodoCli -> TodoService [arrowhead=vee, label="todos"];
+TodoCli -> ListView [style=dashed, arrowhead=open];
+TodoCli -> TaskView [style=dashed, arrowhead=open];
+TodoCli -> OverdueTaskView [style=dashed, arrowhead=open];
+TodoCli -> DomainException [style=dashed, arrowhead=open];
+TodoCli -> DataAccessException [style=dashed, arrowhead=open];
+TodoCli -> Priority [style=dashed, arrowhead=open];
+TodoCli -> TaskStatus [style=dashed, arrowhead=open];
+TodoCli -> ErrorCode [style=dashed, arrowhead=open];
+Main -> TodoCli [style=dashed, arrowhead=open, label="creates"];
+Main -> AccountService [style=dashed, arrowhead=open, label="creates"];
+Main -> TodoService [style=dashed, arrowhead=open, label="creates"];
+Main -> PasswordHasher [style=dashed, arrowhead=open, label="creates"];
+Main -> InMemoryUserRepository [style=dashed, arrowhead=open, label="creates"];
+Main -> InMemoryTodoListRepository [style=dashed, arrowhead=open, label="creates"];
+}

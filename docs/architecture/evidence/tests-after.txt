@@ -1,0 +1,6 @@
+Model tests passed: 42
+Account tests passed: 31
+Todo service tests passed: 107
+CLI tests passed: 52
+Repository tests passed: 39
+Dependency injection tests passed: 36

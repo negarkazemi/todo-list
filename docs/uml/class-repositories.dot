@@ -1,0 +1,23 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Class diagram | Repository contracts and implementations";
+UserRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>«interface» UserRepository</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ findByUsername(username: String): Optional&lt;User&gt;<BR ALIGN="LEFT"/>+ nextId(): long<BR ALIGN="LEFT"/>+ insert(user: User): void</TD></TR></TABLE>>];
+TodoListRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>«interface» TodoListRepository</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ findById(id: long): Optional&lt;TodoList&gt;<BR ALIGN="LEFT"/>+ findByOwnerId(ownerId: long): List&lt;TodoList&gt;<BR ALIGN="LEFT"/>+ nextListId(): long<BR ALIGN="LEFT"/>+ nextTaskId(): long<BR ALIGN="LEFT"/>+ insert(list: TodoList): void<BR ALIGN="LEFT"/>+ update(list: TodoList): void<BR ALIGN="LEFT"/>+ deleteById(id: long): void</TD></TR></TABLE>>];
+InMemoryUserRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryUserRepository</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- usersByUsername: Map&lt;String, User&gt; {readOnly}<BR ALIGN="LEFT"/>- nextId: long</TD></TR><HR/><TR><TD ALIGN="LEFT">+ findByUsername(username: String): Optional&lt;User&gt;<BR ALIGN="LEFT"/>+ nextId(): long<BR ALIGN="LEFT"/>+ insert(user: User): void</TD></TR></TABLE>>];
+InMemoryTodoListRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryTodoListRepository</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- lists: Map&lt;Long, TodoList&gt; {readOnly}<BR ALIGN="LEFT"/>- nextListId: long<BR ALIGN="LEFT"/>- nextTaskId: long</TD></TR><HR/><TR><TD ALIGN="LEFT">+ findById(id: long): Optional&lt;TodoList&gt;<BR ALIGN="LEFT"/>+ findByOwnerId(ownerId: long): List&lt;TodoList&gt;<BR ALIGN="LEFT"/>+ nextListId(): long<BR ALIGN="LEFT"/>+ nextTaskId(): long<BR ALIGN="LEFT"/>+ insert(list: TodoList): void<BR ALIGN="LEFT"/>+ update(list: TodoList): void<BR ALIGN="LEFT"/>+ deleteById(id: long): void<BR ALIGN="LEFT"/>- requireStoredList(id: long): TodoList</TD></TR></TABLE>>];
+RepositoryException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>RepositoryException</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- serialVersionUID: long {static} {readOnly}</TD></TR><HR/><TR><TD ALIGN="LEFT">+ RepositoryException(message: String)<BR ALIGN="LEFT"/>+ RepositoryException(message: String, cause: Throwable)</TD></TR></TABLE>>];
+User [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>User</B></TD></TR></TABLE>>];
+TodoList [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoList</B></TD></TR></TABLE>>];
+RuntimeException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>RuntimeException (JDK)</B></TD></TR></TABLE>>];
+InMemoryUserRepository -> UserRepository [arrowhead=empty, style=dashed];
+InMemoryTodoListRepository -> TodoListRepository [arrowhead=empty, style=dashed];
+InMemoryUserRepository -> User [arrowhead=vee, label="usersByUsername", headlabel="0..*"];
+InMemoryTodoListRepository -> TodoList [arrowhead=vee, label="lists", headlabel="0..*"];
+UserRepository -> User [style=dashed, arrowhead=open];
+TodoListRepository -> TodoList [style=dashed, arrowhead=open];
+InMemoryUserRepository -> RepositoryException [style=dashed, arrowhead=open];
+InMemoryTodoListRepository -> RepositoryException [style=dashed, arrowhead=open];
+RepositoryException -> RuntimeException [arrowhead=empty];
+}

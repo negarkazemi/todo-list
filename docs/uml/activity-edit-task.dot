@@ -1,0 +1,35 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Activity diagram | US09 Edit task";
+node [shape=box,style="rounded,filled", fillcolor="#edf3f9"];
+start [shape=circle,label="",width=0.21,fixedsize=true,style=filled,fillcolor="#172b41"];
+end [shape=doublecircle,label="",width=0.25,fixedsize=true,style=filled,fillcolor="#172b41"];
+read [label="CLI: read task ID"];
+get [label="Service: getTask(id)
+Require current account; find owned list containing task"];
+found [shape=diamond,label="Accessible task?"];
+input [label="CLI: display task; read title, priority,
+keep/remove/set deadline"];
+parse [shape=diamond,label="Input parse valid?"];
+check [label="Service: editTask(...)
+Recheck login and ownership; obtain snapshot"];
+pending [shape=diamond,label="PENDING and accessible?"];
+validate [label="Merge old and new values; validate TaskDetails
+and explicit deadline; list.editTask(...)"];
+valid [shape=diamond,label="All values valid?"];
+save [label="Repository: update(list) with independent copy"];
+saved [shape=diamond,label="Update succeeds?"];
+view [label="Service returns TaskView; CLI displays update"];
+reject [label="CLI displays appropriate error
+No stored task changes"];
+merge [shape=diamond,label="",width=0.28,height=0.28,fixedsize=true];
+start -> read -> get -> found; found -> input [label="[yes]"]; found -> reject [label="[no / access failure]"];
+input -> parse; parse -> check [label="[yes]"]; parse -> reject [label="[no]"];
+check -> pending; pending -> validate [label="[yes]"]; pending -> reject [label="[no / access failure]"];
+validate -> valid; valid -> save [label="[yes]"]; valid -> reject [label="[no]"];
+save -> saved; saved -> view [label="[yes]"]; saved -> reject [label="[no]"];
+view -> merge; reject -> merge; merge -> end;
+
+}

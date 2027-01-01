@@ -1,0 +1,35 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Component diagram | Layered architecture";
+
+node [shape=component,style=filled,fillcolor="#e8eff7"];
+main [label="Bootstrap
+Main"];
+cli [label="Presentation
+TodoCli"];
+account [label="Account service
+AccountService / PasswordHasher"];
+todo [label="Todo service
+TodoService"];
+domain [label="Domain model
+User / TodoList / Task / values"];
+adapter [label="In-memory persistence
+Repository implementations",fillcolor="#e8f1ed"];
+ports [shape=folder,label="Repository contracts
+(repository package)",fillcolor="#f6f1e7"];
+ur [shape=box,label="«interface»
+UserRepository",fillcolor="#fff7e6"];
+lr [shape=box,label="«interface»
+TodoListRepository",fillcolor="#fff7e6"];
+main -> cli [style=dashed,label="constructs"]; main -> account [style=dashed,label="injects"]; main -> todo [style=dashed,label="injects"]; main -> adapter [style=dashed,label="constructs"];
+cli -> account [style=dashed,label="account operations"]; cli -> todo [style=dashed,label="list / task operations"];
+todo -> account [style=dashed,label="session identity"];
+account -> ur [style=dashed,arrowhead=open,label="requires"]; todo -> lr [style=dashed,arrowhead=open,label="requires"];
+adapter -> ur [style=dashed,arrowhead=empty,label="realizes"]; adapter -> lr [style=dashed,arrowhead=empty,label="realizes"];
+ur -> ports [style=dotted,arrowhead=none]; lr -> ports [style=dotted,arrowhead=none];
+account -> domain [style=dashed]; todo -> domain [style=dashed]; adapter -> domain [style=dashed]; ports -> domain [style=dashed];
+cli -> domain [style=dashed,label="enums / errors only"];
+
+}

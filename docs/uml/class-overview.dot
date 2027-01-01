@@ -1,0 +1,56 @@
+digraph UML {
+graph [bgcolor="white", pad=0.35, nodesep=0.55, ranksep=0.8, fontname="DejaVu Sans", fontsize=22, labelloc=t, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=11, color="#334155", fontcolor="#172b41", margin="0.15,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#52677c", fontcolor="#334155", arrowsize=0.75];
+label="Class diagram | Final implementation overview";
+subgraph cluster_startup { label="startup"; color="#a5b8cc"; style="rounded"; Main [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>Main</B></TD></TR></TABLE>>];}
+subgraph cluster_cli { label="cli"; color="#a5b8cc"; style="rounded"; TodoCli [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoCli</B></TD></TR></TABLE>>];}
+subgraph cluster_service { label="service"; color="#a5b8cc"; style="rounded"; AccountService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>AccountService</B></TD></TR></TABLE>>];
+TodoService [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoService</B></TD></TR></TABLE>>];
+PasswordHasher [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>PasswordHasher</B></TD></TR></TABLE>>];
+RepositoryAccess [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>RepositoryAccess</B></TD></TR></TABLE>>];
+DataAccessException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>DataAccessException</B></TD></TR></TABLE>>];
+ListView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» ListView</B></TD></TR></TABLE>>];
+TaskView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» TaskView</B></TD></TR></TABLE>>];
+OverdueTaskView [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«record» OverdueTaskView</B></TD></TR></TABLE>>];}
+subgraph cluster_repository { label="repository"; color="#a5b8cc"; style="rounded"; UserRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>«interface» UserRepository</B></TD></TR></TABLE>>];
+TodoListRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>«interface» TodoListRepository</B></TD></TR></TABLE>>];
+RepositoryException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>RepositoryException</B></TD></TR></TABLE>>];}
+subgraph cluster_memory { label="repository.memory"; color="#a5b8cc"; style="rounded"; InMemoryUserRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryUserRepository</B></TD></TR></TABLE>>];
+InMemoryTodoListRepository [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8f1ed"><B>InMemoryTodoListRepository</B></TD></TR></TABLE>>];}
+subgraph cluster_model { label="model"; color="#a5b8cc"; style="rounded"; User [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>User</B></TD></TR></TABLE>>];
+TodoList [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TodoList</B></TD></TR></TABLE>>];
+Task [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>Task</B></TD></TR></TABLE>>];
+TaskDetails [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>TaskDetails</B></TD></TR></TABLE>>];
+TaskStatus [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» TaskStatus</B></TD></TR></TABLE>>];
+Priority [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» Priority</B></TD></TR></TABLE>>];
+DomainException [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>DomainException</B></TD></TR></TABLE>>];
+ErrorCode [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334155"><TR><TD BGCOLOR="#e8eff7"><B>«enumeration» ErrorCode</B></TD></TR></TABLE>>];}
+TodoCli -> AccountService [arrowhead=vee, label=""];
+TodoCli -> TodoService [arrowhead=vee, label=""];
+Main -> TodoCli [style=dashed, arrowhead=open];
+Main -> InMemoryUserRepository [style=dashed, arrowhead=open];
+Main -> InMemoryTodoListRepository [style=dashed, arrowhead=open];
+AccountService -> UserRepository [arrowhead=vee, label=""];
+TodoService -> TodoListRepository [arrowhead=vee, label=""];
+TodoService -> AccountService [arrowhead=vee, label=""];
+AccountService -> PasswordHasher [arrowhead=vee, label=""];
+AccountService -> RepositoryAccess [style=dashed, arrowhead=open];
+TodoService -> RepositoryAccess [style=dashed, arrowhead=open];
+RepositoryAccess -> DataAccessException [style=dashed, arrowhead=open];
+RepositoryAccess -> RepositoryException [style=dashed, arrowhead=open];
+InMemoryUserRepository -> UserRepository [arrowhead=empty, style=dashed];
+InMemoryTodoListRepository -> TodoListRepository [arrowhead=empty, style=dashed];
+InMemoryUserRepository -> User [arrowhead=vee, label=""];
+InMemoryTodoListRepository -> TodoList [arrowhead=vee, label=""];
+TodoList -> User [arrowhead=vee, label="logical: ownerId", taillabel="0..*", headlabel="1"];
+TodoList -> Task [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="tasks"];
+Task -> TaskDetails [arrowhead=vee, label="details", headlabel="1"];
+Task -> TaskStatus [arrowhead=vee, label="status"];
+TaskDetails -> Priority [arrowhead=vee, label="priority"];
+DomainException -> ErrorCode [arrowhead=vee, label="code"];
+TodoService -> TaskView [style=dashed, arrowhead=open];
+TodoService -> ListView [style=dashed, arrowhead=open];
+TodoService -> OverdueTaskView [style=dashed, arrowhead=open];
+OverdueTaskView -> TaskView [arrowhead=vee, label=""];
+}
